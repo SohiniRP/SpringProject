@@ -1,0 +1,20 @@
+package com.week4.spring.config;
+
+import com.week4.spring.service.Car;
+import com.week4.spring.service.Engine;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public Engine engine(){
+        return new Engine();
+    }
+
+    @Bean
+    public Car car(){
+        return new Car(engine());
+    }
+}
